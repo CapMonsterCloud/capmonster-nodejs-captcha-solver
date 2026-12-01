@@ -29,6 +29,10 @@ import { HuntRequest, HuntRequestIn } from './Requests/HuntRequest';
 import { AltchaRequest, AltchaRequestIn } from './Requests/AltchaRequest';
 import { AlibabaRequest, AlibabaRequestIn } from './Requests/AlibabaRequest';
 import { FriendlyRequest, FriendlyRequestIn } from './Requests/FriendlyRequest';
+import { FengkongCloudRequest, FengkongCloudRequestIn } from './Requests/FengkongCloudRequest';
+import { ArCaptchaRequest, ArCaptchaRequestIn } from './Requests/ArCaptchaRequest';
+import { HeyTapRequest, HeyTapRequestIn } from './Requests/HeyTapRequest';
+import { ProtonRequest, ProtonRequestIn } from './Requests/ProtonRequest';
 import { CommonCaptcha, CommonCaptchaRequest, CommonCaptchaRequestIn, CommonCaptchaTask } from './Requests/CommonCaptchaRequest';
 
 export default {
@@ -58,6 +62,10 @@ export default {
   AltchaRequest,
   AlibabaRequest,
   FriendlyRequest,
+  FengkongCloudRequest,
+  ArCaptchaRequest,
+  HeyTapRequest,
+  ProtonRequest,
   RecaptchaV3EnterpriseRequest,
   CommonCaptchaRequest,
   CommonCaptcha,
@@ -119,6 +127,14 @@ export {
   AlibabaRequestIn,
   FriendlyRequest,
   FriendlyRequestIn,
+  FengkongCloudRequest,
+  FengkongCloudRequestIn,
+  ArCaptchaRequest,
+  ArCaptchaRequestIn,
+  HeyTapRequest,
+  HeyTapRequestIn,
+  ProtonRequest,
+  ProtonRequestIn,
   RecaptchaV3EnterpriseRequest,
   RecaptchaV3EnterpriseRequestIn,
   CommonCaptchaRequest,

@@ -17,6 +17,10 @@ import { AlibabaRequest } from './AlibabaRequest';
 import { FriendlyRequest } from './FriendlyRequest';
 import { RecaptchaV3EnterpriseRequest } from './RecaptchaV3EnterpriseRequest';
 import { CommonCaptchaRequest } from './CommonCaptchaRequest';
+import { FengkongCloudRequest } from './FengkongCloudRequest';
+import { ArCaptchaRequest } from './ArCaptchaRequest';
+import { HeyTapRequest } from './HeyTapRequest';
+import { ProtonRequest } from './ProtonRequest';
 
 describe('Check unit tests for SerializeObject()', () => {
   it(`should serialize CommonCaptchaRequest`, () => {
@@ -767,6 +771,250 @@ describe('Check unit tests for SerializeObject()', () => {
         proxyPort: 6045,
         proxyLogin: 'login',
         proxyPassword: 'p@ssword',
+      },
+    });
+  });
+
+  it(`should serialize FengkongCloudRequest`, () => {
+    const serialized = SerializeObject({
+      clientKey: '<your capmonster.cloud API key>',
+      task: new FengkongCloudRequest({
+        websiteURL: 'https://example.com',
+        websiteKey: 'your-website-key',
+        userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        metadata: {
+          apiJsUrl: 'https://example.com/smcp.min.js',
+        },
+      }),
+    });
+
+    expect(serialized).toMatchObject({
+      clientKey: '<your capmonster.cloud API key>',
+      task: {
+        type: 'CustomTask',
+        class: 'fengkongcloud',
+        websiteURL: 'https://example.com',
+        websiteKey: 'your-website-key',
+        userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        metadata: {
+          apiJsUrl: 'https://example.com/smcp.min.js',
+        },
+      },
+    });
+  });
+
+  it(`should serialize FengkongCloudRequest with Proxy`, () => {
+    const serialized = SerializeObject({
+      clientKey: '<your capmonster.cloud API key>',
+      task: new FengkongCloudRequest({
+        websiteURL: 'https://example.com',
+        websiteKey: 'your-website-key',
+        proxy: {
+          proxyType: 'http',
+          proxyAddress: '8.8.8.8',
+          proxyPort: 8080,
+          proxyLogin: 'proxyLoginHere',
+          proxyPassword: 'proxyPasswordHere',
+        },
+      }),
+    });
+
+    expect(serialized).toMatchObject({
+      clientKey: '<your capmonster.cloud API key>',
+      task: {
+        type: 'CustomTask',
+        class: 'fengkongcloud',
+        websiteURL: 'https://example.com',
+        websiteKey: 'your-website-key',
+        proxyType: 'http',
+        proxyAddress: '8.8.8.8',
+        proxyPort: 8080,
+        proxyLogin: 'proxyLoginHere',
+        proxyPassword: 'proxyPasswordHere',
+      },
+    });
+  });
+
+  it(`should serialize HeyTapRequest`, () => {
+    const serialized = SerializeObject({
+      clientKey: '<your capmonster.cloud API key>',
+      task: new HeyTapRequest({
+        websiteURL: 'https://example.com',
+        websiteKey: 'your-website-key',
+        userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        metadata: {
+          apiServer: 'api.example.com',
+        },
+      }),
+    });
+
+    expect(serialized).toMatchObject({
+      clientKey: '<your capmonster.cloud API key>',
+      task: {
+        type: 'CustomTask',
+        class: 'heytap',
+        websiteURL: 'https://example.com',
+        websiteKey: 'your-website-key',
+        userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        metadata: {
+          apiServer: 'api.example.com',
+        },
+      },
+    });
+  });
+
+  it(`should serialize HeyTapRequest with Proxy`, () => {
+    const serialized = SerializeObject({
+      clientKey: '<your capmonster.cloud API key>',
+      task: new HeyTapRequest({
+        websiteURL: 'https://example.com',
+        websiteKey: 'your-website-key',
+        proxy: {
+          proxyType: 'http',
+          proxyAddress: '8.8.8.8',
+          proxyPort: 8080,
+          proxyLogin: 'proxyLoginHere',
+          proxyPassword: 'proxyPasswordHere',
+        },
+      }),
+    });
+
+    expect(serialized).toMatchObject({
+      clientKey: '<your capmonster.cloud API key>',
+      task: {
+        type: 'CustomTask',
+        class: 'heytap',
+        websiteURL: 'https://example.com',
+        websiteKey: 'your-website-key',
+        proxyType: 'http',
+        proxyAddress: '8.8.8.8',
+        proxyPort: 8080,
+        proxyLogin: 'proxyLoginHere',
+        proxyPassword: 'proxyPasswordHere',
+      },
+    });
+  });
+
+  it(`should serialize ProtonRequest with Proxy`, () => {
+    const serialized = SerializeObject({
+      clientKey: '<your capmonster.cloud API key>',
+      task: new ProtonRequest({
+        websiteURL: 'https://example.com',
+        userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        metadata: {
+          HumanVerificationToken: 'your-verification-token',
+          pageAction: 'login',
+        },
+        proxy: {
+          proxyType: 'http',
+          proxyAddress: '8.8.8.8',
+          proxyPort: 8080,
+          proxyLogin: 'proxyLoginHere',
+          proxyPassword: 'proxyPasswordHere',
+        },
+      }),
+    });
+
+    expect(serialized).toMatchObject({
+      clientKey: '<your capmonster.cloud API key>',
+      task: {
+        type: 'CustomTask',
+        class: 'proton',
+        websiteURL: 'https://example.com',
+        userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        metadata: {
+          HumanVerificationToken: 'your-verification-token',
+          pageAction: 'login',
+        },
+        proxyType: 'http',
+        proxyAddress: '8.8.8.8',
+        proxyPort: 8080,
+        proxyLogin: 'proxyLoginHere',
+        proxyPassword: 'proxyPasswordHere',
+      },
+    });
+  });
+
+  it(`should serialize ProtonRequest with signup pageAction`, () => {
+    const serialized = SerializeObject({
+      clientKey: '<your capmonster.cloud API key>',
+      task: new ProtonRequest({
+        websiteURL: 'https://example.com',
+        metadata: {
+          HumanVerificationToken: 'your-verification-token',
+          pageAction: 'signup',
+        },
+        proxy: {
+          proxyType: 'http',
+          proxyAddress: '8.8.8.8',
+          proxyPort: 8080,
+          proxyLogin: 'proxyLoginHere',
+          proxyPassword: 'proxyPasswordHere',
+        },
+      }),
+    });
+
+    expect(serialized).toMatchObject({
+      task: {
+        type: 'CustomTask',
+        class: 'proton',
+        metadata: {
+          pageAction: 'signup',
+        },
+      },
+    });
+  });
+
+  it(`should serialize ArCaptchaRequest`, () => {
+    const serialized = SerializeObject({
+      clientKey: '<your capmonster.cloud API key>',
+      task: new ArCaptchaRequest({
+        websiteURL: 'https://example.com',
+        websiteKey: 'your-website-key',
+        isInvisible: false,
+        userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+      }),
+    });
+
+    expect(serialized).toMatchObject({
+      clientKey: '<your capmonster.cloud API key>',
+      task: {
+        type: 'ArCaptchaTask',
+        websiteURL: 'https://example.com',
+        websiteKey: 'your-website-key',
+        isInvisible: false,
+        userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+      },
+    });
+  });
+
+  it(`should serialize ArCaptchaRequest with Proxy`, () => {
+    const serialized = SerializeObject({
+      clientKey: '<your capmonster.cloud API key>',
+      task: new ArCaptchaRequest({
+        websiteURL: 'https://example.com',
+        websiteKey: 'your-website-key',
+        proxy: {
+          proxyType: 'http',
+          proxyAddress: '8.8.8.8',
+          proxyPort: 8080,
+          proxyLogin: 'proxyLoginHere',
+          proxyPassword: 'proxyPasswordHere',
+        },
+      }),
+    });
+
+    expect(serialized).toMatchObject({
+      clientKey: '<your capmonster.cloud API key>',
+      task: {
+        type: 'ArCaptchaTask',
+        websiteURL: 'https://example.com',
+        websiteKey: 'your-website-key',
+        proxyType: 'http',
+        proxyAddress: '8.8.8.8',
+        proxyPort: 8080,
+        proxyLogin: 'proxyLoginHere',
+        proxyPassword: 'proxyPasswordHere',
       },
     });
   });

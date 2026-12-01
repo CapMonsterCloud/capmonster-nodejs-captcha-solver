@@ -18,6 +18,10 @@ import { TSPDResponse } from './Responses/TSPDResponse';
 import { HuntResponse } from './Responses/HuntResponse';
 import { AlibabaResponse } from './Responses/AlibabaResponse';
 import { FriendlyResponse } from './Responses/FriendlyResponse';
+import { FengkongCloudResponse } from './Responses/FengkongCloudResponse';
+import { ArCaptchaResponse } from './Responses/ArCaptchaResponse';
+import { HeyTapResponse } from './Responses/HeyTapResponse';
+import { ProtonResponse } from './Responses/ProtonResponse';
 import { CommonCaptchaResponse } from './Responses/CommonCaptchaResponse';
 
 export enum TaskResultType {
@@ -55,6 +59,10 @@ export type TaskCompletedSolution =
   | HuntResponse
   | AlibabaResponse
   | FriendlyResponse
+  | FengkongCloudResponse
+  | ArCaptchaResponse
+  | HeyTapResponse
+  | ProtonResponse
   | CommonCaptchaResponse;
 
 export type TaskCompleted<S extends TaskCompletedSolution> = {
