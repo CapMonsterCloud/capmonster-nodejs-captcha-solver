@@ -112,6 +112,13 @@ export const MTCaptchaTaskTimeouts = {
   timeout: 1000 * 80,
 } as GetResultTimeouts;
 
+export const ArCaptchaTaskTimeouts = {
+  firstRequestDelay: 1000 * 1,
+  firstRequestNoCacheDelay: 1000 * 10,
+  requestsInterval: 1000 * 1,
+  timeout: 1000 * 80,
+} as GetResultTimeouts;
+
 export function detectResultTimeouts(task: Task): GetResultTimeouts {
   if (task instanceof CommonCaptchaRequest) {
     return CustomTaskTimeouts;
@@ -151,6 +158,8 @@ export function detectResultTimeouts(task: Task): GetResultTimeouts {
       return YidunTaskTimeouts;
     case TaskType.MTCaptchaTask:
       return MTCaptchaTaskTimeouts;
+    case TaskType.ArCaptchaTask:
+      return ArCaptchaTaskTimeouts;
     default:
       throw new Error(`Could not detect result timeouts for provided task type = ${taskType}`);
   }

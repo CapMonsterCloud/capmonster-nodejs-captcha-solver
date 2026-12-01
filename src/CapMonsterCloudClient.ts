@@ -48,6 +48,14 @@ import { YidunRequest } from './Requests/YidunRequest';
 import { YidunResponse } from './Responses/YidunResponse';
 import { MTCaptchaRequest } from './Requests/MTCaptchaRequest';
 import { MTCaptchaResponse } from './Responses/MTCaptchaResponse';
+import { FengkongCloudRequest } from './Requests/FengkongCloudRequest';
+import { FengkongCloudResponse } from './Responses/FengkongCloudResponse';
+import { ArCaptchaRequest } from './Requests/ArCaptchaRequest';
+import { ArCaptchaResponse } from './Responses/ArCaptchaResponse';
+import { HeyTapRequest } from './Requests/HeyTapRequest';
+import { HeyTapResponse } from './Responses/HeyTapResponse';
+import { ProtonRequest } from './Requests/ProtonRequest';
+import { ProtonResponse } from './Responses/ProtonResponse';
 import { AltchaRequest } from './Requests/AltchaRequest';
 import { AltchaResponse } from './Responses/AltchaResponse';
 import { RecaptchaV3EnterpriseRequest } from './Requests/RecaptchaV3EnterpriseRequest';
@@ -400,6 +408,46 @@ export class CapMonsterCloudClient {
     resultTimeouts?: GetResultTimeouts,
     cancellationController?: AbortController,
   ): Promise<CaptchaResult<MTCaptchaResponse>>;
+
+  /**
+   * Solve FengkongCloud task
+   * You will get response within 10 - 180 secs period depending on service workload.
+   */
+  public async Solve(
+    task: FengkongCloudRequest,
+    resultTimeouts?: GetResultTimeouts,
+    cancellationController?: AbortController,
+  ): Promise<CaptchaResult<FengkongCloudResponse>>;
+
+  /**
+   * Solve ARCaptcha task
+   * You will get response within 10 - 180 secs period depending on service workload.
+   */
+  public async Solve(
+    task: ArCaptchaRequest,
+    resultTimeouts?: GetResultTimeouts,
+    cancellationController?: AbortController,
+  ): Promise<CaptchaResult<ArCaptchaResponse>>;
+
+  /**
+   * Solve HeyTap task
+   * You will get response within 10 - 180 secs period depending on service workload.
+   */
+  public async Solve(
+    task: HeyTapRequest,
+    resultTimeouts?: GetResultTimeouts,
+    cancellationController?: AbortController,
+  ): Promise<CaptchaResult<HeyTapResponse>>;
+
+  /**
+   * Solve Proton Captcha task
+   * You will get response within 10 - 180 secs period depending on service workload.
+   */
+  public async Solve(
+    task: ProtonRequest,
+    resultTimeouts?: GetResultTimeouts,
+    cancellationController?: AbortController,
+  ): Promise<CaptchaResult<ProtonResponse>>;
 
   /**
    * Solve Complex Image FunCaptcha Task

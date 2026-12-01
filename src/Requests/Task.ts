@@ -22,6 +22,10 @@ import { HuntRequest } from './HuntRequest';
 import { AlibabaRequest } from './AlibabaRequest';
 import { FriendlyRequest } from './FriendlyRequest';
 import { TSPDRequest } from './TSPDRequest';
+import { FengkongCloudRequest } from './FengkongCloudRequest';
+import { ArCaptchaRequest } from './ArCaptchaRequest';
+import { HeyTapRequest } from './HeyTapRequest';
+import { ProtonRequest } from './ProtonRequest';
 import { CommonCaptchaRequest } from './CommonCaptchaRequest';
 
 /**
@@ -52,4 +56,8 @@ export type Task =
   | HuntRequest
   | AlibabaRequest
   | FriendlyRequest
+  | FengkongCloudRequest
+  | ArCaptchaRequest
+  | HeyTapRequest
+  | ProtonRequest
   | CommonCaptchaRequest;

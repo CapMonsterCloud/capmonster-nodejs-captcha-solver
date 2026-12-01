@@ -15,4 +15,5 @@ export enum TaskType {
   ProsopoTask = 'ProsopoTask',
   YidunTask = 'YidunTask',
   MTCaptchaTask = 'MTCaptchaTask',
+  ArCaptchaTask = 'ArCaptchaTask',
 }

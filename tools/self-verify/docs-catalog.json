@@ -121,6 +121,22 @@
       ]
     },
     {
+      "sdkClass": "FengkongCloudRequest",
+      "docs": "https://docs.capmonster.cloud/docs/captchas/fengkongcloud-task/"
+    },
+    {
+      "sdkClass": "ArCaptchaRequest",
+      "docs": "https://docs.capmonster.cloud/docs/captchas/arcaptcha-task/"
+    },
+    {
+      "sdkClass": "HeyTapRequest",
+      "docs": "https://docs.capmonster.cloud/docs/captchas/heytap-task/"
+    },
+    {
+      "sdkClass": "ProtonRequest",
+      "docs": "https://docs.capmonster.cloud/docs/captchas/proton-task/"
+    },
+    {
       "sdkClass": "ComplexImageRecaptchaRequest",
       "docs": "https://docs.capmonster.cloud/docs/captchas/complex-image/"
     },

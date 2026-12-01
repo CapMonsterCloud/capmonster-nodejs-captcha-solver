@@ -301,7 +301,7 @@ All task types follow the official [CapMonster Cloud API documentation](https://
 | **Binance CAPTCHA** | `BinanceRequest` |
 | **Image-to-Text** | `ImageToTextRequest` |
 | **Complex image tasks** | `ComplexImageRecaptchaRequest`, `ComplexImageTaskRecognitionRequest`, `ComplexImageFunCaptchaRequest` |
-| **Custom anti-bot tasks** | `DataDomeRequest`, `ImpervaRequest`, `TSPDRequest`, `TenDIRequest`, `ProsopoRequest`, `BasiliskRequest`, `AltchaRequest`, `AlibabaRequest`, `FriendlyRequest`, `HuntRequest`, `MTCaptchaRequest`, `YidunRequest` |
+| **Custom anti-bot tasks** | `DataDomeRequest`, `ImpervaRequest`, `TSPDRequest`, `TenDIRequest`, `ProsopoRequest`, `BasiliskRequest`, `AltchaRequest`, `AlibabaRequest`, `FriendlyRequest`, `HuntRequest`, `MTCaptchaRequest`, `YidunRequest`, `FengkongCloudRequest`, `ArCaptchaRequest`, `HeyTapRequest`, `ProtonRequest` |
 
 ---
 
