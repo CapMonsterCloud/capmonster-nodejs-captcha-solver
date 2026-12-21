@@ -7,7 +7,6 @@ on:
       - 'examples/**'
       - '.github/scripts/**'
       - '.github/workflows/examples.yml'
-      - '.github/workflows/docs-rebuild.yml'
   workflow_dispatch:
 
 jobs:
