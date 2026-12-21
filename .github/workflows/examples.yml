@@ -1,0 +1,33 @@
+name: Examples check
+
+on:
+  pull_request:
+    paths:
+      - 'examples/**'
+      - '.github/scripts/check-examples.js'
+      - '.github/scripts/examples-preload.js'
+      - '.github/workflows/examples.yml'
+  push:
+    branches:
+      - main
+    paths:
+      - 'examples/**'
+      - '.github/scripts/check-examples.js'
+      - '.github/scripts/examples-preload.js'
+      - '.github/workflows/examples.yml'
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Use Node.js 22.x
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.x
+          cache: npm
+      # npm ci also builds dist/ (the "prepare" script): the examples import the SDK from this commit
+      - name: npm ci
+        run: npm ci
+      - name: Check manifest and run every example against a mock API
+        run: node .github/scripts/check-examples.js
