@@ -2,7 +2,8 @@
 // Preload for .github/scripts/check-examples.js: runs an example against a local mock API.
 //  - redirects https requests of the SDK to the mock server (port in EXAMPLES_MOCK_PORT);
 //  - stubs `document` so browser examples (DOMContentLoaded) start immediately;
-//  - ends the process with 0 once the example prints "Solution:", with 1 on console.error.
+//  - ends the process with 0 once the example prints "Solution:" with a non-empty solution object,
+//    with 1 if the solution is empty/undefined or on console.error.
 const http = require('http');
 const https = require('https');
 
@@ -17,11 +18,16 @@ globalThis.document = {
 };
 
 const log = console.log;
+const error = console.error;
 console.log = (...args) => {
   log(...args);
-  if (args[0] === 'Solution:') process.exit(0);
+  if (args[0] === 'Solution:') {
+    const solution = args[1];
+    const ok = solution !== null && typeof solution === 'object' && Object.keys(solution).length > 0;
+    if (!ok) error('Solution is empty or undefined:', solution);
+    process.exit(ok ? 0 : 1);
+  }
 };
-const error = console.error;
 console.error = (...args) => {
   error(...args);
   process.exit(1);

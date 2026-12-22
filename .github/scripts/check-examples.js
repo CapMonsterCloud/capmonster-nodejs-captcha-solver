@@ -9,6 +9,12 @@
 //   4. Every example runs to the "Solution:" line against a local mock of the CapMonster Cloud API
 //      (requests are built by the real SDK from dist/, so wrong class or parameter names fail).
 //      Each example runs twice: as is, and with the commented own-proxy block(s) uncommented.
+//      The mock also validates every createTask body: client key from CAPMONSTER_API_KEY, non-empty task type,
+//      no null/"undefined" values, a valid websiteURL, and the proxy fields present in the own-proxy run.
+//      The solution printed by the example must be a non-empty object (see examples-preload.js).
+//
+// Limits: browser examples run in Node.js with a stubbed `document`, so the browser transport (fetch) and
+// bundling are not covered here.
 //
 // No real network calls are made and no API key is needed. Run `npm ci` (it builds dist/) first.
 const fs = require('fs');
@@ -52,6 +58,34 @@ const isBrowser = (f) => path.relative(EXAMPLES, f).split(path.sep)[0] === 'brow
 // Mock CapMonster Cloud API
 let taskType;
 const created = [];
+const requestProblems = [];
+
+// Returns a list of problems found in a createTask body built by the SDK.
+function validateRequest(body) {
+  const problems = [];
+  if (typeof body.clientKey !== 'string' || !body.clientKey) problems.push('clientKey is missing');
+  const task = body.task;
+  if (task === null || typeof task !== 'object') return [...problems, 'task is missing'];
+  if (typeof task.type !== 'string' || !task.type) problems.push('task.type is missing');
+  if (Object.keys(task).length < 2) problems.push(`task ${task.type} has no parameters`);
+  const walk = (value, where) => {
+    if (value === null || value === 'undefined' || value === '[object Object]') problems.push(`${where} = ${JSON.stringify(value)}`);
+    else if (Array.isArray(value)) value.forEach((v, i) => walk(v, `${where}[${i}]`));
+    else if (typeof value === 'object') for (const [k, v] of Object.entries(value)) walk(v, `${where}.${k}`);
+  };
+  walk(task, 'task');
+  if ('websiteURL' in task) {
+    try {
+      if (!/^https?:$/.test(new URL(task.websiteURL).protocol)) problems.push('websiteURL is not http(s)');
+    } catch {
+      problems.push(`websiteURL is not a valid URL: ${JSON.stringify(task.websiteURL)}`);
+    }
+  }
+  if ('proxyType' in task) {
+    for (const f of ['proxyAddress', 'proxyPort']) if (!task[f]) problems.push(`proxyType is set but ${f} is missing`);
+  }
+  return problems;
+}
 const server = http.createServer((req, res) => {
   const chunks = [];
   req.on('data', (c) => chunks.push(c));
@@ -63,6 +97,7 @@ const server = http.createServer((req, res) => {
       const parsed = JSON.parse(Buffer.concat(chunks).toString('utf8'));
       taskType = parsed.task.type;
       created.push(parsed);
+      requestProblems.push(...validateRequest(parsed));
       body = '{"errorId":0,"taskId":1}';
     }
     if (route === '/getTaskResult') {
@@ -79,6 +114,7 @@ function run(file, uncomment, port) {
   const rel = path.relative(ROOT, file);
   let src = fs.readFileSync(file, 'utf8');
   if (/[\u0400-\u04FF]/.test(src)) errors.push(`${rel}: contains Cyrillic text`);
+  const original = src;
   if (uncomment) {
     src = src
       .split('\n')
@@ -96,6 +132,7 @@ function run(file, uncomment, port) {
     return Promise.resolve();
   }
   created.length = 0;
+  requestProblems.length = 0;
   return new Promise((resolve) => {
     const child = require('child_process').spawn(process.execPath, ['-r', path.join(__dirname, 'examples-preload.js'), target], {
       env: { ...process.env, CAPMONSTER_API_KEY: 'test-key', EXAMPLES_MOCK_PORT: String(port) },
@@ -109,6 +146,10 @@ function run(file, uncomment, port) {
       clearTimeout(timer);
       if (code !== 0) errors.push(`${label}: did not finish with a solution (exit ${code})\n${out.slice(-800)}`);
       else if (!created.length || created[0].clientKey !== 'test-key') errors.push(`${label}: key is not taken from CAPMONSTER_API_KEY`);
+      else if (requestProblems.length) errors.push(`${label}: invalid createTask request: ${requestProblems.join('; ')}`);
+      else if (uncomment && src !== original && created[0].task.proxyType === undefined) {
+        errors.push(`${label}: own-proxy block is uncommented but the request has no proxy`);
+      }
       resolve();
     });
   });

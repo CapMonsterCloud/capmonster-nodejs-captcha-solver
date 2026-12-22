@@ -42,6 +42,10 @@ async function solveProCaptcha() {
   console.log("Balance:", balance);
 
   const result = await client.Solve(prosopoRequest);
+  if (result.error) {
+    console.error("Error:", result.error);
+    return;
+  }
   console.log("Solution:", result.solution);
 }
 

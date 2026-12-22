@@ -41,6 +41,10 @@ async function solveRecaptchaV2() {
   console.log("Balance:", balance);
 
   const result = await client.Solve(recaptcha2Request);
+  if (result.error) {
+    console.error("Error:", result.error);
+    return;
+  }
   console.log("Solution:", result.solution);
 }
 

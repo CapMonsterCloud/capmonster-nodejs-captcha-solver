@@ -36,6 +36,10 @@ async function solveDataDome() {
   console.log("Balance:", balance);
 
   const result = await client.Solve(datadomeRequest);
+  if (result.error) {
+    console.error("Error:", result.error);
+    return;
+  }
   console.log("Solution:", result.solution);
 }
 

@@ -24,6 +24,10 @@ async function solveBillsAudio() {
   console.log("Balance:", balance);
 
   const result = await client.Solve(billsAudioRequest);
+  if (result.error) {
+    console.error("Error:", result.error);
+    return;
+  }
   console.log("Solution:", result.solution);
 }
 

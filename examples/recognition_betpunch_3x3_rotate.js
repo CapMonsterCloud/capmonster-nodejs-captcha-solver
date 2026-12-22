@@ -34,6 +34,10 @@ async function solveBetpunch3x3Rotate() {
   console.log("Balance:", balance);
 
   const result = await client.Solve(betpunchRequest);
+  if (result.error) {
+    console.error("Error:", result.error);
+    return;
+  }
   console.log("Solution:", result.solution);
 }
 

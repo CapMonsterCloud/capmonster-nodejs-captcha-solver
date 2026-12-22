@@ -24,6 +24,10 @@ async function solveDli() {
   console.log("Balance:", balance);
 
   const result = await client.Solve(dliRequest);
+  if (result.error) {
+    console.error("Error:", result.error);
+    return;
+  }
   console.log("Solution:", result.solution);
 }
 

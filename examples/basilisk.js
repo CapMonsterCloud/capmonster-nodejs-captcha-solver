@@ -42,6 +42,10 @@ async function solveBasilisk() {
   console.log("Balance:", balance);
 
   const result = await client.Solve(basiliskRequest);
+  if (result.error) {
+    console.error("Error:", result.error);
+    return;
+  }
   console.log("Solution:", result.solution);
 }
 

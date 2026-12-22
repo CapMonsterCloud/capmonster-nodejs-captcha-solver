@@ -41,6 +41,10 @@ async function solveTurnstile() {
   console.log("Balance:", balance);
 
   const result = await client.Solve(turnstileRequest);
+  if (result.error) {
+    console.error("Error:", result.error);
+    return;
+  }
   console.log("Solution:", result.solution);
 }
 

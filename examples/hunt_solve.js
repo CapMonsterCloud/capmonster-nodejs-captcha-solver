@@ -35,6 +35,10 @@ async function solveHunt() {
   console.log("Balance:", balance);
 
   const result = await client.Solve(huntRequest);
+  if (result.error) {
+    console.error("Error:", result.error);
+    return;
+  }
   console.log("Solution:", result.solution);
 }
 

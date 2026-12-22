@@ -58,5 +58,9 @@ document.addEventListener("DOMContentLoaded", async () => {
   console.log("Balance:", balance);
 
   const result = await client.Solve(amazonRequest);
+  if (result.error) {
+    console.error("Error:", result.error);
+    return;
+  }
   console.log("Solution:", result.solution);
 });

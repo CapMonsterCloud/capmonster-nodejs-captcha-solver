@@ -4,6 +4,10 @@ on:
   pull_request:
     paths:
       - 'examples/**'
+      - 'src/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tsconfig*.json'
       - '.github/scripts/check-examples.js'
       - '.github/scripts/examples-preload.js'
       - '.github/workflows/examples.yml'
@@ -12,6 +16,10 @@ on:
       - main
     paths:
       - 'examples/**'
+      - 'src/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tsconfig*.json'
       - '.github/scripts/check-examples.js'
       - '.github/scripts/examples-preload.js'
       - '.github/workflows/examples.yml'
