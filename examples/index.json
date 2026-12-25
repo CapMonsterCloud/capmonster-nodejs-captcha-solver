@@ -18,6 +18,8 @@
   "compleximage/coordinate/shein@browser": "examples/browser/recognition_shein.js",
   "compleximage/grid/bls": "examples/recognition_bls.js",
   "compleximage/grid/bls@browser": "examples/browser/recognition_bls.js",
+  "compleximage/grid/poizon_3x2": "examples/recognition_poizon_3x2.js",
+  "compleximage/grid/poizon_3x2@browser": "examples/browser/recognition_poizon_3x2.js",
   "compleximage/rotation/baidu": "examples/recognition_baidu.js",
   "compleximage/rotation/baidu@browser": "examples/browser/recognition_baidu.js",
   "compleximage/rotation/betpunch_3x3_rotate": "examples/recognition_betpunch_3x3_rotate.js",
