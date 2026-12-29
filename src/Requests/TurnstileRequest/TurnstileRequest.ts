@@ -18,6 +18,7 @@ export type TurnstileRequestIn =
       pageAction: string;
       data: string;
       pageData: string;
+      chlOptScript?: string;
       apiJsUrl?: string;
       proxy?: ProxyInfoIn;
     })
@@ -51,6 +52,11 @@ export class TurnstileRequest extends TurnstileRequestBase {
   data?: string;
   pageData?: string;
   apiJsUrl?: string;
+  /**
+   * Base64 string with the `<script>` tag (and its content) from the Cloudflare Challenge page that sets `window._cf_chl_opt`.
+   * Used only with `cloudflareTaskType: 'token'`. If omitted, the task is solved using `pageAction`, `data` and `pageData`.
+   */
+  chlOptScript?: string;
   constructor(argsObj: TurnstileRequestIn) {
     super({ type: TaskType.TurnstileTask, ...argsObj });
     this.cloudflareTaskType = argsObj.cloudflareTaskType;
@@ -66,6 +72,7 @@ export class TurnstileRequest extends TurnstileRequestBase {
       this.pageAction = argsObj.pageAction;
       this.data = argsObj.data;
       this.pageData = argsObj.pageData;
+      this.chlOptScript = argsObj.chlOptScript;
       this.apiJsUrl = argsObj.apiJsUrl;
     } else if (argsObj.cloudflareTaskType === 'wait_room') {
       this.htmlPageBase64 = argsObj.htmlPageBase64;

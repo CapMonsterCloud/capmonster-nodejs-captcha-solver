@@ -21,6 +21,8 @@ const API_KEY = process.env.CAPMONSTER_API_KEY;
     cloudflareTaskType: "token",
     pageData: "your-page-data",
     userAgent: "userAgentPlaceholder",
+    // Optional: base64 of the whole <script> tag that sets window._cf_chl_opt on the challenge page
+    // chlOptScript: "base64-of-script-tag",
   });
 
   // Example with your own proxy
@@ -43,6 +45,7 @@ const API_KEY = process.env.CAPMONSTER_API_KEY;
     cloudflareTaskType: "token",
     pageData: "your-page-data",
     userAgent: "userAgentPlaceholder",
+    // chlOptScript: "base64-of-script-tag",
   });
   */
 

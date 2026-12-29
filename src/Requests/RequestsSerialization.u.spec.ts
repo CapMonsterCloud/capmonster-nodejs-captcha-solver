@@ -21,6 +21,7 @@ import { FengkongCloudRequest } from './FengkongCloudRequest';
 import { ArCaptchaRequest } from './ArCaptchaRequest';
 import { HeyTapRequest } from './HeyTapRequest';
 import { ProtonRequest } from './ProtonRequest';
+import { TurnstileRequest } from './TurnstileRequest';
 
 describe('Check unit tests for SerializeObject()', () => {
   it(`should serialize CommonCaptchaRequest`, () => {
@@ -1304,6 +1305,36 @@ describe('Check unit tests for SerializeObject()', () => {
         proxyPort: 8080,
         proxyLogin: 'proxyLoginHere',
         proxyPassword: 'proxyPasswordHere',
+      },
+    });
+  });
+
+  it(`should serialize TurnstileRequest with chlOptScript`, () => {
+    const serialized = SerializeObject({
+      clientKey: '<your capmonster.cloud API key>',
+      task: new TurnstileRequest({
+        websiteURL: 'https://example.com',
+        websiteKey: '0x4AAAAAAABUYP0XeMJF0xoy',
+        cloudflareTaskType: 'token',
+        userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        pageAction: 'managed',
+        data: 'your-data',
+        pageData: 'your-page-data',
+        chlOptScript: 'base64-of-script-tag',
+      }),
+    });
+
+    expect(serialized).toMatchObject({
+      clientKey: '<your capmonster.cloud API key>',
+      task: {
+        type: 'TurnstileTask',
+        websiteURL: 'https://example.com',
+        websiteKey: '0x4AAAAAAABUYP0XeMJF0xoy',
+        cloudflareTaskType: 'token',
+        pageAction: 'managed',
+        data: 'your-data',
+        pageData: 'your-page-data',
+        chlOptScript: 'base64-of-script-tag',
       },
     });
   });
